@@ -216,5 +216,37 @@ label {
 .site-logo img {
   height: 30px;
   width: auto;
+  width: auto;
   display: block;
+}
+
+/*bouton "Réessayer" pour le jeu 1*/
+.btn-retry {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-top: 10px;
+  background-color: #d9534f;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.btn-retry:hover {
+  background-color: #c9302c;
+}
+
+.msg-succes {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.msg-erreur {
+  color: #d9534f;
+  font-weight: bold;
+}
+summary {
+  cursor : pointer;
+  color: #0056b3;
+  margin-bottom: 10px;
 }

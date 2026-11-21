@@ -1,15 +1,73 @@
 <?php
 
 $enigmes = [
-1 => 'BA1 - GARROS', 'question' => '', 'reponse' => [],
-2 => 'BA2 - BOUCHER', 'question' => '', 'reponse' =>[],
-3 => 'BA3 - BASTIE', 'question' => '', 'reponse' =>[],
-4 => 'BA4 - ST EXUPERY', 'question' => '', 'reponse' =>[],
-5 => 'BA5 - MERMOZ', 'question' => '', 'reponse' => [],
-6 => 'BA6 - BLERIOT', 'question' => '', 'reponse' =>[],
-7 => 'BA7 - Ancienne loge gardien', 'question' => '', 'reponse' =>[],
-8 => 'BA8 - Modulaires', 'question' => '', 'reponse' => [],
+1 => ['titre' => 'BA1 - GARROS', 'question' => 'Le professeur se souvient que ce chiffre est le reste de la division euclidienne de 
+47 par 6. Quel est-il ?', 'reponse' => ['5'], 'indice' => ''],
+2 => ['titre' => 'BA2 - BOUCHER', 'question' => 'Résoudre l"équation : 3x - 7 = 14.', 'reponse' =>['7'], 'indice' => ''],
+3 => ['titre' => 'BA3 - BASTIE', 'question' => 'Résoudre X² - 5x + 6 = 0. Quelle est la plus grande des deux solutions ? ',
+    'reponse' =>['3'], 'indice' => ''],
+4 => ['titre' => 'BA4 - ST EXUPERY', 'question' => 'Convertir le nombre binaire 1011 en décimal.', 'reponse' =>['11'],
+    'indice' => ''],
+5 => ['titre' => 'BA5 - MERMOZ', 'question' => 'Compléter cette suite logique : 2, 6, 12, 20, 30, ... ', 'reponse' => ['42'],
+    'indice' => ''],
+6 => ['titre' => 'BA6 - BLERIOT', 'question' => 'L"amphithéâtre Blériot est circulaire. Si son aire vaut 25πm², quel est 
+son diamètre en mètres ?', 'reponse' =>['10'], 'indice' => 'Formule de l"aire = π * r² et Formule du diamètre = 2 * r)'],
+7 => ['titre' => 'BA7 - Ancienne loge gardien', 'question' => 'Un code PIN a 2 chiffres différents choisis parmi {1, 2, 3, 4}. Combien y a-t-il 
+de combinaisons possibles ? ', 'reponse' =>['12'], 'indice' => ''],
+8 => ['titre' => 'BA8 - Modulaires', 'question' => 'Une sauvegarde de base de données prend 15 minutes sur 1 serveur. Combien de 
+minutes prennent 4 sauvegardes lancées en même temps sur 4 serveurs identiques ? ', 'reponse' => ['15'], 'indice' => '']
 ];
 
 $id = (int) ($_GET['id'] ?? 0);
-$enigme =  $enigmes['id'] ?? null;
+$enigme =  $enigmes[$id] ?? null;
+if (!$enigme){
+    echo "<p> Veuillez sélectionner un bâtiment sur le plan. </p>";
+    exit();
+}
+
+$message = '';
+$estValide = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $reponseUser = trim($_POST['reponse'] ?? '');
+    if (in_array($reponseUser, $enigme['reponse'])){
+        $message = "Bravo ! Vous avez trouvé le code de ce bâtiment : ". $reponseUser;
+        $estValide = true;
+    }
+    else{
+        $message = "Mauvaise réponse... Essayez encore ! ";
+    }
+}
+?>
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="icon" href="../../src/icone.ico">
+</head>
+<body>
+<h2> Vous êtes au bâtiment <?= htmlspecialchars($enigme['titre'])?></h2>
+<p><?= htmlspecialchars($enigme['question'])?></p>
+<?php if (!empty($enigme['indice'])){
+    echo "<details>";
+     echo "<summary>Besoin d'un indice ?</summary>";
+     echo "<p>" . htmlspecialchars($enigme['indice']) . "</p>";
+     echo "</details>";
+}
+?>
+<form method="POST">
+    <input type="text" name="reponse" placeholder="Votre réponse" required>
+    <button type="submit">Valider</button>
+</form>
+<?php if (!empty($message)){
+    $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
+    echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
+    if (!$estValide){
+        echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id . '">Réessayer</a>';
+    }
+}?>
+</body>
+</html>
+
