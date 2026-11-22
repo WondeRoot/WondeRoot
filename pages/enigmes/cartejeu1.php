@@ -19,8 +19,10 @@ if (!isset($_SESSION['login'])) {
 <body style="margin:0;">
 
 <?php
+/* Table de données pour les énigmes avec leur statut pour
+pouvoir les mettre à jour et les exploiter */
 $enigmes = [
-    1 =>[ "enigme" => "BA1 - CARROS", "title" => "BA1 - CARROS", "url" => "enigme_jeu1.php?id=1", "coords" =>"304,42,348,210", "shape" =>"rect", "status"=> false],
+    1 =>[ "enigme" => "BA1 - GARROS", "title" => "BA1 - GARROS", "url" => "enigme_jeu1.php?id=1", "coords" =>"304,42,348,210", "shape" =>"rect", "status"=> false],
     2 =>[ "enigme" => "BA2 - BOUCHER" , "title" => "BA2 - BOUCHER", "url" => "enigme_jeu1.php?id=2", "coords" =>"290,212,430,350", "shape" =>"rect", "status"=> false],
     3 => ["enigme" => "BA3 - BASTIE" , "title" => "BA3 - BASTIE", "url" => "enigme_jeu1.php?id=3", "coords" =>"432,40,825,250", "shape" =>"rect", "status"=> false],
     4=> ["enigme" => "BA4 - ST EXUPERY" , "title" => "BA4 - ST EXUPERY", "url" => "enigme_jeu1.php?id=4", "coords" =>"120,350,280,445", "shape" =>"rect", "status"=> false],
@@ -32,15 +34,21 @@ $enigmes = [
 
 $enigmes_status = getEnigmeStatus($_SESSION['id']);
 $enigmes_resolue=0;
+
+/*
+Vérification énigme accomplie ou non
+ */
 foreach ($enigmes_status as $status) {
     $enigmes[$status["enigme_id"]]["status"] = ($status["status"] == 1);
     if ($status["status"] == 1) {
         $enigmes_resolue++;
     }
 };
+
+/* Redirection lorsque 8/8 énigmes résolues */
 if ($enigmes_resolue==8) {
     reinitialiserStatus($_SESSION['id']);
-    header('connexionbasedonnee.php');
+    header('Location : connexionbasedonnee.php');
     exit;
 }
 
@@ -51,7 +59,7 @@ if ($enigmes_resolue==8) {
     foreach($enigmes as $enigme) {
         if ($enigme["status"] == 1) {
             // rien à faire echo "<div> Nothing to do</div>";
-        }  else {
+        }  else { // Mise en place de l'area
             echo ' <area target="" alt="' . htmlspecialchars($enigme['enigme']) . '" title="' . htmlspecialchars($enigme['title']) . '"';
             echo 'href="' . htmlspecialchars($enigme['url']) . '" coords="' . htmlspecialchars($enigme['coords']) . '" shape="' . htmlspecialchars($enigme['shape']) . '" />';
         }

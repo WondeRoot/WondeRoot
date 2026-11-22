@@ -25,11 +25,11 @@ if (!isset($_SESSION['login'])) {
   <!-- contenu de la page -->
   <main class="container">
   <h1 class="page-title">Jeu 1</h1>
-  <p class="game-description">Mince alors! Mr Loyer a perdu son mot de passe pour accéder à la base de données contenant les notes! Heureusement il a laissé des indices dans l’iut pour le retrouver en cas d’oubli. Il vous a chargés de les retrouver…
+  <p class="game-description">Mince alors! Mr Loyer a perdu son mot de passe pour accéder à la base de données contenant les notes! Heureusement
+      il a laissé des indices dans l’iut pour le retrouver en cas d’oubli. Il vous a chargés de les retrouver…
       Déplacez-vous au sein de l’iut et répondez aux différentes énigmes pour reconstituer le mot de passe!</p>
 
   <section class="game-area" aria-label="Zone interactive du jeu">
-    <p>[emplacement du jeu]</p>
       <iframe
               id="inlineFrameplaniut"
               title="Jeu"
