@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     }
     else{
         $message = "Mauvaise réponse... Essayez encore ! ";
+        ajouterStatusEnigme((int) ($_SESSION['id']), $id_enigme, 0);
     }
 }
 ?>
@@ -74,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
     if (!$estValide){
-        echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id . '">Réessayer</a>';
+        echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '">Réessayer</a>';
     }
 }?>
 </body>

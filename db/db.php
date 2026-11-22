@@ -46,10 +46,38 @@ function getRole(string $role): string {
 function ajouterStatusEnigme(int $user_id, int $enigme_id, int $status): void
 {
     $connexion = connect();
-    $sql = 'INSERT INTO enigmes_avancement (user_id, enigme_id, status) VALUES (?, ?, ?)';
+    $sql = 'SELECT nb_try FROM enigmes_avancement WHERE user_id = ? AND enigme_id = ?';
     $req = mysqli_prepare($connexion, $sql);
-    mysqli_stmt_bind_param($req, "iii", $user_id, $enigme_id, $status);
+    mysqli_stmt_bind_param($req, "ii", $user_id, $enigme_id, );
     mysqli_stmt_execute($req);
+    $nbr_try = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
     mysqli_stmt_close($req);
+    if (!$nbr_try){
+        // si pas déjà essayé on insert dans la base de donnée
+        $try = 1;
+        $sql = 'INSERT INTO enigmes_avancement (user_id, enigme_id, status, nb_try) VALUES (?, ?, ?, ?)';
+        $req = mysqli_prepare($connexion, $sql);
+        mysqli_stmt_bind_param($req, "iiii", $user_id, $enigme_id, $status, $try);
+        mysqli_stmt_execute($req);
+        mysqli_stmt_close($req);
+
+    }
+    else {
+        // si elle existe déja on augmente le nombre d'essai de 1
+        $try = $nbr_try['nb_try']+1;
+        $sql = 'UPDATE enigmes_avancement SET nb_try =?,status = ? WHERE user_id = ? AND enigme_id = ?';
+        $req = mysqli_prepare($connexion, $sql);
+        mysqli_stmt_bind_param($req, "iiii", $try,$status, $user_id, $enigme_id);
+        mysqli_stmt_execute($req);
+        mysqli_stmt_close($req);
+    }
 }
 
+function getEnigmeStatus(int $user_id){
+    $connexion = connect();
+    $sql = 'SELECT enigme_id, status FROM enigmes_avancement WHERE user_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "i", $user_id);
+    mysqli_stmt_execute($req);
+    return mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
+}
