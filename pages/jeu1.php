@@ -32,11 +32,11 @@ if (!isset($_SESSION['login'])) {
     <p>[emplacement du jeu]</p>
       <iframe
               id="inlineFrameplaniut"
-              title="Plan iut"
+              title="Jeu"
               allow="fullscreen"
               width="900"
               height="528"
-              src="cartejeu1.php" >
+              src="enigmes/cartejeu1.php" >
       </iframe>
 
 

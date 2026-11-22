@@ -81,3 +81,13 @@ function getEnigmeStatus(int $user_id){
     mysqli_stmt_execute($req);
     return mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
 }
+
+function reinitialiserStatus(int $user_id){
+    $connexion = connect();
+    $status = 0;
+    $sql = 'UPDATE enigmes_avancement SET status = ? WHERE user_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "ii", $status, $user_id);
+    mysqli_stmt_execute($req);
+    mysqli_stmt_close($req);
+}
