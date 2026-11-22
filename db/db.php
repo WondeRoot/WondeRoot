@@ -12,7 +12,7 @@ function connect(): mysqli
 
 function findUser(string $login){
     $connexion = connect();
-    $sql = 'SELECT login, username, password, role FROM users WHERE login = ?';
+    $sql = 'SELECT id,login, username, password, role FROM users WHERE login = ?';
     $req = mysqli_prepare($connexion, $sql);
     mysqli_stmt_bind_param($req, "s", $login);
     mysqli_stmt_execute($req);
@@ -42,3 +42,14 @@ function getRole(string $role): string {
             return 'profil.php';
     }
 }
+
+function ajouterStatusEnigme(int $user_id, int $enigme_id, int $status): void
+{
+    $connexion = connect();
+    $sql = 'INSERT INTO enigmes_avancement (user_id, enigme_id, status) VALUES (?, ?, ?)';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "iii", $user_id, $enigme_id, $status);
+    mysqli_stmt_execute($req);
+    mysqli_stmt_close($req);
+}
+

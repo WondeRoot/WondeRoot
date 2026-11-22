@@ -14,3 +14,17 @@ CREATE TABLE users (
 INSERT INTO users (login, username, password, role) VALUES
 ('adminweb', 'Admin Web', MD5('adminweb'), 'adminweb'),
 ('adminsys', 'Admin Sys', MD5('adminsys'), 'adminsys');
+
+CREATE TABLE `enigmes_avancement` (
+                                      `user_id` int(11) NOT NULL,
+                                      `enigme_id` int(11) NOT NULL,
+                                      `status` int(11) NOT NULL,
+                                      `nb_try` int(11) NOT NULL
+);
+
+ALTER TABLE `enigmes_avancement`
+    ADD PRIMARY KEY (`user_id`,`enigme_id`);
+
+ALTER TABLE `enigmes_avancement`
+    ADD CONSTRAINT `enigmes_avancement_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+

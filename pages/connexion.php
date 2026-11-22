@@ -18,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = findUser($login);
 
         if ($user && $user['password'] === md5($password)) {
+            $_SESSION['id'] = $user['id'];
             $_SESSION['login'] = $login;
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];

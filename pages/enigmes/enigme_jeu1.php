@@ -1,4 +1,12 @@
 <?php
+require  __DIR__ . '../../../db/db.php';
+session_start();
+if (!isset($_SESSION['login'])) {
+    header('Location: connexion.php');
+    exit;
+}
+
+
 
 $enigmes = [
 1 => ['titre' => 'BA1 - GARROS', 'question' => 'Le professeur se souvient que ce chiffre est le reste de la division euclidienne de 
@@ -18,8 +26,8 @@ de combinaisons possibles ? ', 'reponse' =>['12'], 'indice' => ''],
 minutes prennent 4 sauvegardes lancées en même temps sur 4 serveurs identiques ? ', 'reponse' => ['15'], 'indice' => '']
 ];
 
-$id = (int) ($_GET['id'] ?? 0);
-$enigme =  $enigmes[$id] ?? null;
+$id_enigme = (int) ($_GET['id'] ?? 0);
+$enigme =  $enigmes[$id_enigme] ?? null;
 if (!$enigme){
     echo "<p> Veuillez sélectionner un bâtiment sur le plan. </p>";
     exit();
@@ -33,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     if (in_array($reponseUser, $enigme['reponse'])){
         $message = "Bravo ! Vous avez trouvé le code de ce bâtiment : ". $reponseUser;
         $estValide = true;
+        ajouterStatusEnigme((int) ($_SESSION['id']), $id_enigme, 1);
     }
     else{
         $message = "Mauvaise réponse... Essayez encore ! ";
