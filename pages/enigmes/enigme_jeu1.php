@@ -77,6 +77,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     if (!$estValide){
         echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '">Réessayer</a>';
     }
+    else {
+        echo '<a class="btn-valide" href ="../cartejeu1.php">Retour</a>';
+    }
 }?>
 </body>
 </html>
