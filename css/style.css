@@ -260,3 +260,13 @@ summary {
   color: #0056b3;
   margin-bottom: 10px;
 }
+
+
+iframe {
+  overflow-x: hidden;
+  display: block;
+  width: 100%;
+  border: none;
+  margin: 0;
+  padding: 0;
+}

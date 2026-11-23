@@ -54,6 +54,7 @@ if ($enigmes_resolue==8) {
 
 ?>
 
+
 <map name="image-map">
     <?php
     foreach($enigmes as $enigme) {
