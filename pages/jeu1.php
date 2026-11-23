@@ -26,21 +26,23 @@ if (!isset($_SESSION['login'])) {
   <main class="container">
   <h1 class="page-title">Jeu 1</h1>
   <p class="game-description">Mince alors! Mr Loyer a perdu son mot de passe pour accéder à la base de données contenant les notes! Heureusement
-      il a laissé des indices dans l’iut pour le retrouver en cas d’oubli. Il vous a chargés de les retrouver…
-     <br> Déplacez-vous au sein de l’iut et répondez aux différentes énigmes pour reconstituer le mot de passe!</p>
+      il a laissé des indices dans l’IUT pour le retrouver en cas d’oubli. Il vous a chargés de les retrouver…
+     <br> Déplacez-vous au sein de l’IUT et répondez aux différentes énigmes pour reconstituer le mot de passe!</p>
 
   <section class="game-area" aria-label="Zone interactive du jeu">
       <iframe
               id="inlineFrameplaniut"
               title="Jeu"
-              allow="fullscreen"xm
+              allow="fullscreen"
               width="900"
-              height="528"
-              src="enigmes/cartejeu1.php" >
+              height="535"
+              src="enigmes/cartejeu1.php"
+              scrolling="no">
+
       </iframe>
 
 
-
+      <p> <i>Note : Lorsque vous avez résolu une énigme, le bâtiment sur lequel vous aviez cliqué pour la résoudre n'est plus cliquable après résolution. </i></p>
   </section>
   </main>
 

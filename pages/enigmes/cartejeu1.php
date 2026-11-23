@@ -54,6 +54,7 @@ if ($enigmes_resolue==8) {
 
 ?>
 
+<img usemap="#image-map" src="../../images/jeu1.png" alt="Carte iut"  height="527" width="897">
 
 <map name="image-map">
     <?php
@@ -69,8 +70,6 @@ if ($enigmes_resolue==8) {
 
 
 </map>
-<img usemap="#image-map" src="../../images/jeu1.png" alt="Carte iut"  height="527" width="897">
-
 
 </body>
 </html>
