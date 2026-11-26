@@ -1,5 +1,5 @@
 <?php
-require  __DIR__ . '../../../db/db.php';
+require  __DIR__ . '/../../db/db.php';
 
 session_start();
 if (!isset($_SESSION['login'])) {
@@ -47,8 +47,7 @@ foreach ($enigmes_status as $status) {
 
 /* Redirection lorsque 8/8 énigmes résolues */
 if ($enigmes_resolue==8) {
-    reinitialiserStatus($_SESSION['id']);
-    header('Location : connexionbasedonnee.php');
+    header('Location: connexionbasedonnee.php');
     exit;
 }
 
