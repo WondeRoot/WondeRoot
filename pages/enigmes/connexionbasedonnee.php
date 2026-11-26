@@ -3,10 +3,24 @@ require  __DIR__ . '/../../db/db.php';
 
 session_start();
 if (!isset($_SESSION['login'])) {
-    header('Location: connexion.php');
+    header('Location: ../connexion.php');
     exit;
 }
 
+$motdepasse = 'azertyui';
+$estValide = false;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $reponseUser = trim($_POST['reponse'] ?? '');
+    if ($reponseUser ==$motdepasse){
+        $message = "Bravo ! Vous avez retrouver le mot de passe! ";
+        reinitialiserStatus($_SESSION['id']);
+        $estValide=true;
+    }
+    else{
+        $message = "Vous n'avez pas le bon mot de passe !";
+    }
+}
 ?>
 <!doctype html>
 <html lang="fr">
@@ -18,7 +32,22 @@ if (!isset($_SESSION['login'])) {
 </head>
 
 <body>
-<h1>Connexion base données de Mr Loyer</h1>
+<form method="POST">
+    <input type="text" name="reponse" placeholder="Mot de passe reconstituer" required>
+    <button type="submit">Valider</button>
+</form>
+
+<?php
+if (!empty($message)) {
+    $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
+    echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message) . '</p>';
+    if (!$estValide) {
+        echo '<a class="btn-retry" href = "cartejeu1.php">Recommencer</a>';
+        reinitialiserStatus($_SESSION['id']);
+    } else {
+        echo '<a class="btn-valide" href ="cartejeu1.php">Retour</a>';
+    }
+} ?>
 
 </body>
 </html>

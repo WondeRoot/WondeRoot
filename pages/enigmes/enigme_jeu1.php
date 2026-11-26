@@ -2,7 +2,7 @@
 require  __DIR__ . '../../../db/db.php';
 session_start();
 if (!isset($_SESSION['login'])) {
-    header('Location: connexion.php');
+    header('Location: ../connexion.php');
     exit;
 }
 
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="icon" href="../../src/icone.ico">
+    <link rel="icon" href="../../images/icone.ico">
 </head>
 <body>
 <h2> Vous êtes au bâtiment <?= htmlspecialchars($enigme['titre'])?></h2>
