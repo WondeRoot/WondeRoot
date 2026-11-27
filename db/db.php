@@ -43,6 +43,15 @@ function getRole(string $role): string {
     }
 }
 
+function getId(string $login){
+    $connexion = connect();
+    $sql = 'SELECT id FROM users WHERE login = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "s", $login);
+    mysqli_stmt_execute($req);
+    $result = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
+    return $result['id'];
+}
 function ajouterStatusEnigme(int $user_id, int $enigme_id, int $status): void
 {
     $connexion = connect();

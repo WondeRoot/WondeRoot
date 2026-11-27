@@ -34,6 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $message = 'Cette adresse e-mail est déjà utilisée';
     } else {
         addUser($login, $username, $password, 'utilisateur');
+        $_SESSION['id'] = getId($login);
         $_SESSION['login'] = $login;
         $_SESSION['username'] = $username;
         $_SESSION['role'] = 'utilisateur';
