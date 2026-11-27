@@ -24,11 +24,11 @@ if (!isset($_SESSION['login'])) {
     <form method="POST">
         <h2>Changer mon mot de passe</h2>
         <label for="ancien-mdp">Ancien mot de passe</label>
-        <input type="password" id="ancien-mdp" class="form-input" name="old_password">
+        <input type="password" id="ancien-mdp" class="form-input" name="old_password" placeholder="Votre ancien mot de passe">
         <label for="nouveau-mdp">Nouveau mot de passe</label>
-        <input type="password" id="nouveau-mdp" class="form-input" name="new_password">
+        <input type="password" id="nouveau-mdp" class="form-input" name="new_password" placeholder="Votre nouveau mot de passe">
         <label for="confirm-mdp">Confirmer le mot de passe</label>
-        <input type="password" id="confirm-mdp" class="form-input" name="confirm_password">
+        <input type="password" id="confirm-mdp" class="form-input" name="confirm_password" placeholder="Confirmez votre nouveau mot de passe">
         <input type="submit" class="btn-submit" value="Modifier le mot de passe">
     </form>
 

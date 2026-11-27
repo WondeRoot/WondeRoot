@@ -71,6 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <input type="password" id="mdp" class="form-input" name="password" placeholder="Votre mot de passe">
     <label for="confirm-mdp">Confirmer le mot de passe</label>
     <input type="password" id="confirm-mdp" class="form-input" name="confirm_password" placeholder="Confirmez votre mot de passe">
+    <p class="aide-mdp">*Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.</p>
     <input type="submit" class="btn-submit" value="Valider">
     <p>Vous avez déjà un compte ? <a href="connexion.php">Se connecter</a></p>
   </form>

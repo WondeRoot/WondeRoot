@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="icon" href="../../src/icone.ico">
 </head>
-<body>
+<body class="page-enigme">
 <h2> Vous êtes au bâtiment <?= htmlspecialchars($enigme['titre'])?></h2>
 <p><?= htmlspecialchars($enigme['question'])?></p>
 <?php if (!empty($enigme['indice'])){
@@ -68,11 +68,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 }
 ?>
 <form method="POST">
-    <input type="text" name="reponse" placeholder="Votre réponse" required>
-    <button type="submit">Valider</button>
+    <input class="form-input" type="text" name="reponse" placeholder="Votre réponse" required>
+    <button class="btn-submit" type="submit">Valider</button>
 </form>
 <?php if (!empty($message)){
-    $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
+    $classeMessage = $estValide ? 'message-succes' : 'message-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
     if (!$estValide){
         echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '">Réessayer</a>';
@@ -83,4 +83,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 }?>
 </body>
 </html>
-
