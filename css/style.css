@@ -125,15 +125,16 @@ main.container {
   max-width: 240px;
   height: auto;
   border-radius: 4px;
-  border: 1px solid rgba(40, 32, 45, 0.22);
+  padding: 0.8rem 0.8rem;
+  border: 2px solid #d0cae0;
 }
 
 #descaccueil {
   max-width: 720px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
-  border-top: 1px solid rgba(40, 32, 45, 0.18);
-  border-bottom: 1px solid rgba(40, 32, 45, 0.18);
+  border-top: 2px solid #d0cae0;
+  border-bottom: 2px solid #d0cae0;
   text-align: center;
   line-height: 1.8;
   font-size: 1.08rem;
@@ -148,7 +149,13 @@ form {
   width: 100%;
   margin: 2rem auto;
   background-color: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 2px solid #d0cae0;
+}
+
+.aide-mdp {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #b42318;
 }
 
 form h1 {
@@ -167,7 +174,15 @@ label {
 .message-erreur{
   color: crimson;
   background-color: mistyrose;
-  border: 0.1rem solid crimson;
+  border: 0.05rem solid crimson;
+  border-radius: 0.3rem;
+  padding: 0.5rem 1rem;
+}
+
+.message-succes {
+  color: #28a745;
+  background-color: rgb(232, 255, 225);
+  border: 0.05rem solid #28a745;
   border-radius: 0.3rem;
   padding: 0.5rem 1rem;
 }
@@ -176,7 +191,7 @@ label {
 .form-input {
   width: 100%;
   padding: 0.8rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
   border-radius: 3px;
   border: 1px solid #cbd5e1;
 }
@@ -230,10 +245,12 @@ label {
   text-decoration: none;
   border-radius: 5px;
   font-weight: bold;
+  width: fit-content;
 }
 
 .btn-retry:hover {
   background-color: #c9302c;
+
 }
 .btn-valide {
   display: inline-block;
@@ -244,31 +261,30 @@ label {
   text-decoration: none;
   border-radius: 5px;
   font-weight: bold;
+  width: fit-content;
 }
 
-.msg-succes {
-  color: #28a745;
-  font-weight: bold;
-}
-
-.msg-erreur {
-  color: #d9534f;
-  font-weight: bold;
-}
 summary {
   cursor : pointer;
   color: #0056b3;
-  margin-bottom: 10px;
+  margin-bottom: 2rem;
 }
-
 
 iframe {
-  overflow: hidden;
   display: block;
-  width: 100%;
-  height: 535px;
+  width: 900px;
+  max-width: 100%;
+  height: 540px;
+  margin: auto;
   border: none;
-  margin: 0;
-  padding: 0;
+  background-color: #ffffff;
 }
 
+/* enigmes dans l'iframe */
+.game-description, body.page-enigme {
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  line-height: 1.6;
+  color: #38303f;
+}

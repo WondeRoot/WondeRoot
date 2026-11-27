@@ -55,9 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="icon" href="../../src/icone.ico">
+    <link rel="icon" href="../../images/icone.ico">
 </head>
-<body>
+<body class="page-enigme">
 <h2> Vous êtes au bâtiment <?= htmlspecialchars($enigme['titre'])?></h2>
 <p><?= htmlspecialchars($enigme['question'])?></p>
 <?php if (!empty($enigme['indice'])){
@@ -69,12 +69,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 ?>
 <p> Temps restant : <span id="chrono"> 30 </span> secondes </p>
 <form method="POST">
-    <input type="text" id="champ-reponse" name="reponse" placeholder="Votre réponse" required>
-    <button type="submit" id="btn-valider">Valider</button>
+    <input class="form-input" type="text" id="champ-reponse" name="reponse" placeholder="Votre réponse" required>
+    <button class="btn-submit" type="submit" id="btn-valider">Valider</button>
 </form>
 <p id="message-temps"> </p>
 <?php if (!empty($message)){
-    $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
+    $classeMessage = $estValide ? 'message-succes' : 'message-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
     if (!$estValide){
         echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '">Réessayer</a>';
