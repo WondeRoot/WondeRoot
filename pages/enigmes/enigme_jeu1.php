@@ -67,10 +67,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
      echo "</details>";
 }
 ?>
+<p> Temps restant : <span id="chrono"> 30 </span> secondes </p>
 <form method="POST">
-    <input type="text" name="reponse" placeholder="Votre réponse" required>
-    <button type="submit">Valider</button>
+    <input type="text" id="champ-reponse" name="reponse" placeholder="Votre réponse" required>
+    <button type="submit" id="btn-valider">Valider</button>
 </form>
+<p id="message-temps"> </p>
 <?php if (!empty($message)){
     $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
@@ -81,6 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         echo '<a class="btn-valide" href ="cartejeu1.php">Retour</a>';
     }
 }?>
+
+
+<script src="timer.js"></script>
 </body>
 </html>
 
