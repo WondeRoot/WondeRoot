@@ -14,7 +14,7 @@ $enigmes = [
 2 => ['titre' => 'BA2 - BOUCHER', 'question' => 'Résoudre l"équation : 3x - 7 = 14.', 'reponse' =>['7'], 'indice' => ''],
 3 => ['titre' => 'BA3 - BASTIE', 'question' => 'Résoudre X² - 5x + 6 = 0. Quelle est la plus grande des deux solutions ? ',
     'reponse' =>['3'], 'indice' => ''],
-4 => ['titre' => 'BA4 - ST EXUPERY', 'question' => 'Convertir le nombre binaire 1011 en décimal.', 'reponse' =>['11'],
+4 => ['titre' => 'BA4 - ST EXUPERY', 'question' => 'Calculer la valeur de l"intégrale définie de f(x) = 3x² sur l"intervalle [1, 3].', 'reponse' =>['26'],
     'indice' => ''],
 5 => ['titre' => 'BA5 - MERMOZ', 'question' => 'Compléter cette suite logique : 2, 6, 12, 20, 30, ... ', 'reponse' => ['42'],
     'indice' => ''],
@@ -22,8 +22,8 @@ $enigmes = [
 son diamètre en mètres ?', 'reponse' =>['10'], 'indice' => 'Formule de l"aire = π * r² et Formule du diamètre = 2 * r)'],
 7 => ['titre' => 'BA7 - Ancienne loge gardien', 'question' => 'Un code PIN a 2 chiffres différents choisis parmi {1, 2, 3, 4}. Combien y a-t-il 
 de combinaisons possibles ? ', 'reponse' =>['12'], 'indice' => ''],
-8 => ['titre' => 'BA8 - Modulaires', 'question' => 'Une sauvegarde de base de données prend 15 minutes sur 1 serveur. Combien de 
-minutes prennent 4 sauvegardes lancées en même temps sur 4 serveurs identiques ? ', 'reponse' => ['15'], 'indice' => '']
+8 => ['titre' => 'BA8 - Modulaires', 'question' => 'Quel est le reste de la division euclidienne de 2^10 par 13 (autrement dit, 2^10 mod 13) ?',
+        'reponse' => ['10'], 'indice' => '']
 ];
 
 $id_enigme = (int) ($_GET['id'] ?? 0);
@@ -81,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
      echo "</details>";
 }
 ?>
+
 <p> Temps restant : <span id="chrono"> 30 </span> secondes </p>
 <form method="POST">
     <input class="form-input" type="text" id="champ-reponse" name="reponse" placeholder="Votre réponse" required>
