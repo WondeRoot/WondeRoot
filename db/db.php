@@ -82,6 +82,49 @@ function ajouterStatusEnigme(int $user_id, int $enigme_id, int $status): void
     }
 }
 
+function ajouterTempDebutEnigme(int $user_id, int $enigme_id, string $tempsdebut): string
+{
+    $connexion = connect();
+    $sql = 'SELECT tempsdebut FROM enigmes_avancement WHERE user_id = ? AND enigme_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "ii", $user_id, $enigme_id, );
+    mysqli_stmt_execute($req);
+    $timedebut = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
+    mysqli_stmt_close($req);
+    if (!$timedebut){
+        // si pas déjà essayé on insert dans la base de donnée
+        $try = 0;
+        $status=0;
+        $sql = 'INSERT INTO enigmes_avancement (user_id, enigme_id, status, nb_try,tempsdebut) VALUES (?, ?, ?, ?,?)';
+        $req = mysqli_prepare($connexion, $sql);
+        mysqli_stmt_bind_param($req, "iiiis", $user_id, $enigme_id, $status, $try,$tempsdebut);
+        mysqli_stmt_execute($req);
+        mysqli_stmt_close($req);
+        return $tempsdebut;
+    }
+    else if ($timedebut['tempsdebut']==NULL){
+        $sql = 'UPDATE enigmes_avancement SET tempsdebut = ? WHERE user_id = ? AND enigme_id = ?';
+        $req = mysqli_prepare($connexion, $sql);
+        mysqli_stmt_bind_param($req, "sii", $tempsdebut, $user_id, $enigme_id);
+        mysqli_stmt_execute($req);
+        mysqli_stmt_close($req);
+        return $tempsdebut;
+    }
+    else {
+        // si elle existe déja on renvoi le tempsDebut
+        return $timedebut['tempsdebut'];
+    }
+}
+
+function ajouterTempFinEnigme(int $user_id, int $enigme_id, string $tempsfin): void{
+    $connexion = connect();
+    $sql = 'UPDATE enigmes_avancement SET tempsfin = ? WHERE user_id = ? AND enigme_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "sii", $tempsfin, $user_id, $enigme_id);
+    mysqli_stmt_execute($req);
+}
+
+
 function getEnigmeStatus(int $user_id){
     $connexion = connect();
     $sql = 'SELECT enigme_id, status FROM enigmes_avancement WHERE user_id = ?';
@@ -91,10 +134,10 @@ function getEnigmeStatus(int $user_id){
     return mysqli_fetch_all(mysqli_stmt_get_result($req), MYSQLI_ASSOC);
 }
 
-function reinitialiserStatus(int $user_id){
+function reinitialiserEnigme(int $user_id){
     $connexion = connect();
     $status = 0;
-    $sql = 'UPDATE enigmes_avancement SET status = ? WHERE user_id = ?';
+    $sql = 'UPDATE enigmes_avancement SET status = ?, tempsdebut=NULL, tempsfin=NULL WHERE user_id = ?';
     $req = mysqli_prepare($connexion, $sql);
     mysqli_stmt_bind_param($req, "ii", $status, $user_id);
     mysqli_stmt_execute($req);

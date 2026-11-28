@@ -35,6 +35,13 @@ if (!$enigme){
 
 $message = '';
 $estValide = false;
+$strTempsDebut="";
+
+// if status==1 on le redirige vers cartejeu
+// On set le temps que si y'en a pas déjà 1
+$strTempsDebut = ajouterTempDebutEnigme($_SESSION['id'], $id_enigme, date("Y-m-d H:i:s") );
+//$strTempsDebut = ajouterTempDebutEnigme($_SESSION['id'], $id_enigme, "2002-01-01 00:00:00");
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $reponseUser = trim($_POST['reponse'] ?? '');
@@ -42,12 +49,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         $message = "Bravo ! Vous avez trouvé le code de ce bâtiment : ". $reponseUser;
         $estValide = true;
         ajouterStatusEnigme((int) ($_SESSION['id']), $id_enigme, 1);
+        ajouterTempFinEnigme($_SESSION['id'], $id_enigme, date("Y-m-d H:i:s"));
     }
     else{
         $message = "Mauvaise réponse... Essayez encore ! ";
         ajouterStatusEnigme((int) ($_SESSION['id']), $id_enigme, 0);
     }
 }
+
+
+
 ?>
 
 <!doctype html>
@@ -58,6 +69,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     <link rel="icon" href="../../images/icone.ico">
 </head>
 <body class="page-enigme">
+<div id="enigme">
+    data-tempsDebut = "<?= htmlspecialchars($strTempsDebut); ?>"
+</div>
 <h2> Vous êtes au bâtiment <?= htmlspecialchars($enigme['titre'])?></h2>
 <p><?= htmlspecialchars($enigme['question'])?></p>
 <?php if (!empty($enigme['indice'])){

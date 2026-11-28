@@ -21,7 +21,9 @@ CREATE TABLE `enigmes_avancement` (
                                       `user_id` int(11) NOT NULL,
                                       `enigme_id` int(11) NOT NULL,
                                       `status` int(11) NOT NULL,
-                                      `nb_try` int(11) NOT NULL
+                                      `nb_try` int(11) NOT NULL,
+                                      `tempsdebut` datetime ,
+                                      `tempsfin` datetime
 );
 
 ALTER TABLE `enigmes_avancement`
