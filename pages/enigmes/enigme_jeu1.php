@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $classeMessage = $estValide ? 'message-succes' : 'message-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message).'</p>';
     if (!$estValide){
-        echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '">Réessayer</a>';
+        echo '<a class="btn-retry" href = "enigme_jeu1.php?id=' . $id_enigme . '" id="btn-retry">Réessayer</a>';
     }
     else {
         echo '<a class="btn-valide" href ="cartejeu1.php">Retour</a>';
