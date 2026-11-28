@@ -26,7 +26,8 @@ $estValide = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $reponseUser = trim($_POST['reponse'] ?? '');
     if ($reponseUser ==$motdepasse){
-        $message = "Bravo ! Vous avez retrouvé le mot de passe! ";
+        $temps = calculerTempsGlobal($_SESSION['id']);
+        $message = "Bravo ! Vous avez retrouvé le mot de passe en ".$temps. " secondes !";
         reinitialiserEnigme($_SESSION['id']);
         $estValide=true;
     }
@@ -56,7 +57,7 @@ if (!empty($message)) {
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message) . '</p>';
     if (!$estValide) {
         echo '<a class="btn-retry" href = "cartejeu1.php" id="btn-retry">Recommencer</a>';
-        reinitialiserStatus($_SESSION['id']);
+        reinitialiserEnigme($_SESSION['id']);
     } else {
         echo '<a class="btn-valide" href ="cartejeu1.php">Retour</a>';
     }

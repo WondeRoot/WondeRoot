@@ -143,3 +143,12 @@ function reinitialiserEnigme(int $user_id){
     mysqli_stmt_execute($req);
     mysqli_stmt_close($req);
 }
+
+function calculerTempsGlobal(int $user_id){
+    $connexion = connect();
+    $sql = 'SELECT SUM(TIMESTAMPDIFF(SECOND, tempsdebut, tempsfin)) AS tempstotal FROM `enigmes_avancement` WHERE status=1 and user_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "i", $user_id);
+    mysqli_stmt_execute($req);
+    return mysqli_fetch_assoc(mysqli_stmt_get_result($req))['tempstotal'];
+}
