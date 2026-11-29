@@ -288,3 +288,14 @@ iframe {
   line-height: 1.6;
   color: #38303f;
 }
+
+.btn-retour {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 100;
+  padding: 8px 14px;
+  background-color: #765892;
+  color: white;
+  border-radius: 5px;
+}

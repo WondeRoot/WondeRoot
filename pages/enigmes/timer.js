@@ -29,5 +29,16 @@ function mettreAJourChrono() {
     }
 }
 
-mettreAJourChrono();
-const intervalle = setInterval(mettreAJourChrono, 1000);
+if (typeof enigmeReussie !== "undefined" && enigmeReussie) {
+    sessionStorage.removeItem(cleStorage);
+    champReponse.disabled = true;
+    bouton.disabled = true;
+} else {
+    // Si le temps enregistré dans le navigateur est déjà dépassé, on relance un nouveau chrono de 30s
+    if (heureFin <= Date.now()) {
+        heureFin = Date.now() + 30000;
+        sessionStorage.setItem(cleStorage, heureFin);
+    }
+    const intervalle = setInterval(mettreAJourChrono, 1000);
+    mettreAJourChrono();
+}
