@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS wonderroot;
 USE wonderroot;
 
+DROP TABLE IF EXISTS enigmes_avancement;
 DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
@@ -16,7 +17,6 @@ INSERT INTO users (login, username, password, role) VALUES
 ('adminsys', 'Admin Sys', MD5('adminsys'), 'adminsys');
 
 
-DROP TABLE IF EXISTS enigmes_avancement;
 CREATE TABLE `enigmes_avancement` (
                                       `user_id` int(11) NOT NULL,
                                       `enigme_id` int(11) NOT NULL,
