@@ -6,15 +6,29 @@ if (!isset($_SESSION['login'])) {
     header('Location: ../connexion.php');
     exit;
 }
+//pour pas pouvoir arriver sur la page sans avoir résoud à toutes les énigmes
+$enigmes_resolue=0;
+$enigmes_status = getEnigmeStatus($_SESSION['id']);
+foreach ($enigmes_status as $status) {
+    if ($status["status"] == 1) {
+        $enigmes_resolue++;
+    }
+};
+if ($enigmes_resolue!=8) {
+    header('Location: cartejeu1.php');
+    exit;
+}
 
-$motdepasse = 'azertyui';
+
+$motdepasse = 'note@iut';
 $estValide = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     $reponseUser = trim($_POST['reponse'] ?? '');
     if ($reponseUser ==$motdepasse){
-        $message = "Bravo ! Vous avez retrouvé le mot de passe! ";
-        reinitialiserStatus($_SESSION['id']);
+        $temps = calculerTempsGlobal($_SESSION['id']);
+        $message = "Bravo ! Vous avez retrouvé le mot de passe en ".$temps. " secondes !";
+        reinitialiserEnigme($_SESSION['id']);
         $estValide=true;
     }
     else{
@@ -39,11 +53,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 
 <?php
 if (!empty($message)) {
-    $classeMessage = $estValide ? 'msg-succes' : 'msg-erreur';
+    $classeMessage = $estValide ? 'message-succes' : 'message-erreur';
     echo '<p class ="' . $classeMessage . '">' . htmlspecialchars($message) . '</p>';
     if (!$estValide) {
-        echo '<a class="btn-retry" href = "cartejeu1.php">Recommencer</a>';
-        reinitialiserStatus($_SESSION['id']);
+        echo '<a class="btn-retry" href = "cartejeu1.php" id="btn-retry">Recommencer</a>';
+        reinitialiserEnigme($_SESSION['id']);
     } else {
         echo '<a class="btn-valide" href ="cartejeu1.php">Retour</a>';
     }

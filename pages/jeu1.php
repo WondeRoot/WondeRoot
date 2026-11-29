@@ -4,6 +4,10 @@ if (!isset($_SESSION['login'])) {
     header('Location: connexion.php');
     exit;
 }
+elseif ($_SESSION['role'] == 'adminsys') {
+    header('Location: adminsys.php');
+    exit;
+}
 
 ?>
 
@@ -48,11 +52,7 @@ if (!isset($_SESSION['login'])) {
 
 
 
-  <footer class="site-footer">
-      <p class="footer-left">Amira Essaadaoui, Romain Hoogstoel, Marwan Esnoussi, Nelly Blettery & Nicolas Boulard | INF2A SAE | 2026/2027</p>
-      <a class="site-logo" href="accueil.php">
-        <img src="../images/uvsq-logo.png" alt="Logo UVSQ">
-      </a>
-  </footer>
-</body>
-</html>
+
+<?php
+include("footer.html");
+?>

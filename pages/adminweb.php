@@ -30,5 +30,7 @@ if ($_SESSION['role'] != 'adminweb'){
     <p>Bienvenue <?= htmlspecialchars($_SESSION['login'])?></p>
 </main>
 
-</body>
-</html>
+
+<?php
+include("footer.html");
+?>
