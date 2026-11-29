@@ -20,7 +20,7 @@ if ($enigmes_resolue!=8) {
 }
 
 
-$motdepasse = 'azertyui';
+$motdepasse = 'note@iut';
 $estValide = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
