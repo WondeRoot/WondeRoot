@@ -6,7 +6,7 @@ if (!isset($_SESSION['login'])) {
     header('Location: ../connexion.php');
     exit;
 }
-//pour pas pouvoir arriver sur la page sans avoir résoud toutes les énigmes
+//pour pas pouvoir arriver sur la page sans avoir résoud à toutes les énigmes
 $enigmes_resolue=0;
 $enigmes_status = getEnigmeStatus($_SESSION['id']);
 foreach ($enigmes_status as $status) {

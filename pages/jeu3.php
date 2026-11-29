@@ -5,6 +5,11 @@ if (!isset($_SESSION['login'])) {
     exit;
 }
 
+elseif ($_SESSION['role'] == 'adminsys') {
+    header('Location: adminsys.php');
+    exit;
+}
+
 ?>
 
 <!doctype html>

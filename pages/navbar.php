@@ -6,9 +6,11 @@ $username = $_SESSION['username'] ?? '';
 <header class="site-header">
     <nav class="site-nav" aria-label="Navigation principale">
         <a class="btn" href="accueil.php">Accueil</a>
-        <a class="btn" href="jeu1.php">Jeu 1</a>
-        <a class="btn" href="jeu2.php">Jeu 2</a>
-        <a class="btn" href="jeu3.php">Jeu 3</a>
+        <?php if ($role != 'adminsys') : ?>
+            <a class="btn" href="jeu1.php">Jeu 1</a>
+            <a class="btn" href="jeu2.php">Jeu 2</a>
+            <a class="btn" href="jeu3.php">Jeu 3</a>
+        <?php endif; ?>
 
         <div class="nav-droite">
             <?php if ($role == '') : ?>
