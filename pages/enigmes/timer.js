@@ -4,7 +4,13 @@ const bouton = document.getElementById("btn-valider");
 const msg_temps = document.getElementById("message-temps");
 const retry = document.getElementById("btn-retry")
 let tempsRestant = 30;
+const cleStorage = "fin_" + window.location.search;
+let heureFin = sessionStorage.getItem(cleStorage);
 
+if (!heureFin){
+    heureFin = Date.now() + 30000;
+    sessionStorage.setItem(cleStorage, heureFin);
+}
 const intervalle = setInterval(function(){
     tempsRestant--;
     affichageChrono.innerHTML = tempsRestant;
