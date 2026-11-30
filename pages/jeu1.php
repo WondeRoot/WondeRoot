@@ -46,7 +46,7 @@ elseif ($_SESSION['role'] == 'adminsys') {
       </iframe>
 
 
-      <p> <i>Note : Lorsque vous avez résolu une énigme, le bâtiment sur lequel vous aviez cliqué pour la résoudre n'est plus cliquable après résolution. </i></p>
+      <p class="note-enigme"> <i>Note : Lorsque vous avez résolu une énigme, le bâtiment sur lequel vous aviez cliqué pour la résoudre n'est plus cliquable après résolution. </i></p>
   </section>
   </main>
 

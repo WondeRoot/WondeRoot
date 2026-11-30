@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 </head>
 
 <body>
+<p class="game-description">Indices des énigmes : o - @ - t - n - t - i - e - u</p>
 <form method="POST">
     <input class="form-input" type="text" name="reponse" placeholder="Mot de passe de Mr Loyer reconstitué" required>
     <button class="btn-submit" type="submit">Valider</button>

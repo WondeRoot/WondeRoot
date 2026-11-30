@@ -238,8 +238,9 @@ label {
 /*bouton "Réessayer" pour le jeu 1*/
 .btn-retry {
   display: inline-block;
-  padding: 8px 16px;
-  margin-top: 10px;
+  padding: 0.5rem 1.3rem;
+  margin-top: 0.7rem;
+  margin-bottom: 0.3rem;
   background-color: #d9534f;
   color: white;
   text-decoration: none;
@@ -254,8 +255,9 @@ label {
 }
 .btn-valide {
   display: inline-block;
-  padding: 8px 16px;
-  margin-top: 10px;
+  padding: 0.5rem 1.3rem;
+  margin-top: 0.7rem;
+  margin-bottom: 0.6rem;
   background-color: #28a745;
   color: white;
   text-decoration: none;
@@ -298,4 +300,9 @@ iframe {
   background-color: #765892;
   color: white;
   border-radius: 5px;
+}
+
+.note-enigme {
+  margin-top: 3rem;
+  color: #d9534f;
 }

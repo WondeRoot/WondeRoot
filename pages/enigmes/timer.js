@@ -1,44 +1,45 @@
-const affichageChrono = document.getElementById("chrono");
+const affichageChrono = document.getElementById("secondes");
 const champReponse = document.getElementById("champ-reponse");
 const bouton = document.getElementById("btn-valider");
 const msg_temps = document.getElementById("message-temps");
-const retry = document.getElementById("btn-retry");
+const zoneRetry = document.getElementById("zone-retry");
+const estValide = affichageChrono.dataset.valide === "1";
+const idEnigme = affichageChrono.dataset.id;
+let tempsRestant = parseInt(affichageChrono.textContent, 10);
 
-const cleStorage = "fin_" + window.location.search;
-let heureFin = sessionStorage.getItem(cleStorage);
-
-if (!heureFin) {
-    heureFin = Date.now() + 30000;
-    sessionStorage.setItem(cleStorage, heureFin);
-}
-
-function mettreAJourChrono() {
-    const tempsRestant = Math.ceil((heureFin - Date.now()) / 1000);
-
-    if (tempsRestant <= 0) {
-        clearInterval(intervalle);
-        affichageChrono.innerHTML = 0;
-        champReponse.disabled = true;
-        bouton.disabled = true;
-        if (retry) {
-            retry.style.display = "none";
-        }
-        msg_temps.innerHTML = "C'est fini ! Vous avez pris trop de temps pour répondre à l'énigme !";
-    } else {
-        affichageChrono.innerHTML = tempsRestant;
+function afficherRetry() {
+    if (zoneRetry && !document.getElementById("btn-retry") && idEnigme) {
+        const lien = document.createElement("a");
+        lien.href = `enigme_jeu1.php?id=${encodeURIComponent(idEnigme)}&retry=1`;
+        lien.id = "btn-retry";
+        lien.className = "btn-retry";
+        lien.textContent = "Réessayer";
+        zoneRetry.appendChild(lien);
     }
 }
 
-if (typeof enigmeReussie !== "undefined" && enigmeReussie) {
-    sessionStorage.removeItem(cleStorage);
+function finDuTemps() {
+    affichageChrono.textContent = "0";
     champReponse.disabled = true;
     bouton.disabled = true;
+    msg_temps.innerHTML = "C'est fini ! Vous avez pris trop de temps pour répondre à l'énigme !";
+    afficherRetry();
+}
+
+if (estValide) {
+    champReponse.disabled = true;
+    bouton.disabled = true;
+} else if (isNaN(tempsRestant) || tempsRestant <= 0) {
+    finDuTemps();
 } else {
-    // Si le temps enregistré dans le navigateur est déjà dépassé, on relance un nouveau chrono de 30s
-    if (heureFin <= Date.now()) {
-        heureFin = Date.now() + 30000;
-        sessionStorage.setItem(cleStorage, heureFin);
-    }
-    const intervalle = setInterval(mettreAJourChrono, 1000);
-    mettreAJourChrono();
+    affichageChrono.textContent = tempsRestant;
+    const intervalle = setInterval(() => {
+        tempsRestant--;
+        if (tempsRestant <= 0) {
+            clearInterval(intervalle);
+            finDuTemps();
+        } else {
+            affichageChrono.textContent = tempsRestant;
+        }
+    }, 1000);
 }
