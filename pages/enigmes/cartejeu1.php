@@ -53,7 +53,7 @@ if ($enigmes_resolue==8) {
 
 ?>
 
-<img usemap="#image-map" src="../../images/jeu1.png" alt="Carte iut"  height="527" width="897">
+<img usemap="#image-map" src="../../images/jeu1.png" alt="Carte iut" title="Plan de l'I.U.T de Vélizy" height="527" width="897">
 
 <map name="image-map">
     <?php
