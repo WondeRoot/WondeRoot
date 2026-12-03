@@ -21,6 +21,10 @@ function genererCaptcha(){
 
     shuffle($caracteres);
     $captcha = implode('', $caracteres);
+
+    $_SESSION['captcha'] = $captcha;
+
+    return $captcha;
 }
 
 ?>

@@ -1,6 +1,7 @@
 <?php
 session_start();
 require  __DIR__ . '/../db/db.php';
+require_once 'captcha.php';
 
 $login = '';
 $username = '';
@@ -12,8 +13,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST['password'];
     $confirm = $_POST['confirm_password'];
 
-    if ($login === '' || $username === '' || $password === '' || $confirm === '') {
-      $message = 'Veuillez remplir tous les champs';
+    if (!isset($_POST['captcha'], $_SESSION['captcha']) || trim($_POST['captcha']) !== $_SESSION['captcha']) {
+        $message = 'Le code captcha est incorrect';
+    } elseif ($login === '' || $username === '' || $password === '' || $confirm === '') {
+        $message = 'Veuillez remplir tous les champs';
     } elseif (!filter_var($login, FILTER_VALIDATE_EMAIL)) {
         $message = 'Veuillez entrer une adresse e-mail valide';
     } elseif (strlen($password) < 8) {
@@ -38,9 +41,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['login'] = $login;
         $_SESSION['username'] = $username;
         $_SESSION['role'] = 'utilisateur';
+        unset($_SESSION['captcha']);
         header('Location: ' . getRole('utilisateur'));
         exit;
     }
+    genererCaptcha();
+}
+
+if (!isset($_SESSION['captcha'])) {
+    genererCaptcha();
 }
 
 ?>
@@ -73,6 +82,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <label for="confirm-mdp">Confirmer le mot de passe</label>
     <input type="password" id="confirm-mdp" class="form-input" name="confirm_password" placeholder="Confirmez votre mot de passe">
     <p class="aide-mdp">*Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre.</p>
+    <label for="captcha">Recopiez le code : <strong><?= htmlspecialchars($_SESSION['captcha']) ?></strong></label>
+    <input type="text" id="captcha" class="form-input" name="captcha" placeholder="Entrez les 6 caractères" required>
     <input type="submit" class="btn-submit" value="Valider">
     <p>Vous avez déjà un compte ? <a href="connexion.php">Se connecter</a></p>
   </form>
