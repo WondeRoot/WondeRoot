@@ -38,9 +38,17 @@ $strTempsDebut='';
 // Si on clique sur "réessayer", on remet tempsdebut à zéro en bdd pour cette énigme
 if (isset($_GET['retry'])) {
     $connexion = connect();
-    $sql = 'UPDATE enigmes_avancement SET tempsdebut = NULL, tempsfin = NULL WHERE user_id = ? AND enigme_id = ?';
+    $sql = 'SELECT nb_try FROM enigmes_avancement WHERE user_id = ? AND enigme_id = ?';
     $req = mysqli_prepare($connexion, $sql);
     mysqli_stmt_bind_param($req, "ii", $_SESSION['id'], $id_enigme);
+    mysqli_stmt_execute($req);
+    $nmbrEssai = mysqli_fetch_assoc(mysqli_stmt_get_result($req));
+    mysqli_stmt_close($req);
+    $nbTry=$nmbrEssai['nb_try'] +1;
+    $connexion = connect();
+    $sql = 'UPDATE enigmes_avancement SET nb_try =? , tempsdebut = NULL, tempsfin = NULL  WHERE user_id = ? AND enigme_id = ?';
+    $req = mysqli_prepare($connexion, $sql);
+    mysqli_stmt_bind_param($req, "iii", $nbTry ,$_SESSION['id'], $id_enigme);
     mysqli_stmt_execute($req);
     header("Location: enigme_jeu1.php?id=" . $id_enigme);
     exit;
