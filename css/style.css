@@ -72,7 +72,7 @@ a {
   user-select: none;
 }
 
-.btn:hover {
+.btn:hover, .btn-retour:hover {
   background: #765892;
   border-color: #b79fd0;
   color: #ffffff;
@@ -269,14 +269,15 @@ label {
 summary {
   cursor : pointer;
   color: #0056b3;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
 }
 
 iframe {
   display: block;
   width: 900px;
   max-width: 100%;
-  height: 540px;
+  min-height: 720px;
   margin: auto;
   border: none;
   background-color: #ffffff;
@@ -293,13 +294,15 @@ iframe {
 
 .btn-retour {
   position: fixed;
-  top: 15px;
-  left: 15px;
+  top: 0.5rem;
+  left: 0.94rem;
   z-index: 100;
-  padding: 8px 14px;
-  background-color: #765892;
+  padding: 0.45rem 0.9rem;
+  background: #3d3145;
   color: white;
-  border-radius: 5px;
+  border-radius: 0.32rem;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .note-enigme {

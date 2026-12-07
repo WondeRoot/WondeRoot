@@ -15,7 +15,7 @@ foreach ($enigmes_status as $status) {
     }
 };
 if ($enigmes_resolue!=8) {
-    header('Location: cartejeu1.php');
+    header('Location: ../jeu1.php');
     exit;
 }
 
